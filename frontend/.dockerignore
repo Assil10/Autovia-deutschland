@@ -1,0 +1,11 @@
+# Frontend build context
+.env
+.env.local
+.env.*.local
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+playwright-report/
+test-results/
+.npm/

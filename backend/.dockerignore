@@ -1,0 +1,16 @@
+# Backend build context
+.env
+.env.local
+.env.*.local
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+autovia.db
+*.db
+*.db-shm
+*.db-wal
+uploads/
+.coverage
+htmlcov/

@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-light font-sans text-navy-900 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-steel/25 text-navy-900;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: none;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #b9c3d1 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-silver-500;
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-6 lg:px-8;
+  }
+
+  .surface {
+    @apply rounded-lg border border-silver-500/35 bg-white;
+  }
+
+  .label-caps {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-steel;
+  }
+
+  .prose-legal h2 {
+    @apply mt-10 font-display text-xl font-semibold text-navy-900;
+  }
+
+  .prose-legal h3 {
+    @apply mt-6 font-display text-base font-semibold text-navy-900;
+  }
+
+  .prose-legal p,
+  .prose-legal li {
+    @apply mt-3 text-sm leading-relaxed text-silver-600;
+  }
+
+  .prose-legal ul {
+    @apply mt-3 list-disc space-y-1.5 pl-5;
+  }
+
+  .prose-legal a {
+    @apply text-steel-700 underline underline-offset-2;
+  }
+
+  .table-shell {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .table-shell thead th {
+    @apply whitespace-nowrap border-b border-silver-300 bg-light px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-silver-600;
+  }
+
+  .table-shell tbody td {
+    @apply border-b border-silver-300/70 px-4 py-3 align-middle text-navy-800;
+  }
+
+  .table-shell tbody tr:last-child td {
+    @apply border-b-0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
