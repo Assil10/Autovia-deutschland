@@ -15,6 +15,8 @@ export default {
     },
     extend: {
       colors: {
+        shell: "#0B1220",
+        offwhite: "#F5F6F8",
         midnight: "#10151E",
         ink: "#0B0F16",
         navy: {
@@ -43,7 +45,7 @@ export default {
           500: "#B9C3D1",
           600: "#93A1B3",
         },
-        light: "#F7F8FA",
+        light: "#F5F6F8",
         success: "#2F8F6B",
         warning: "#B7791F",
         danger: "#B4473E",
@@ -69,6 +71,8 @@ export default {
       boxShadow: {
         card: "0 1px 2px rgba(16, 21, 30, 0.04), 0 12px 32px -18px rgba(16, 21, 30, 0.25)",
         lift: "0 2px 4px rgba(16, 21, 30, 0.05), 0 24px 48px -24px rgba(16, 21, 30, 0.35)",
+        panel: "0 28px 60px -34px rgba(5, 8, 14, 0.7)",
+        hero: "0 30px 70px -40px rgba(5, 8, 14, 0.85)",
         inset: "inset 0 1px 0 rgba(255,255,255,0.06)",
       },
       borderRadius: {
@@ -77,6 +81,14 @@ export default {
         md: "8px",
         lg: "12px",
         xl: "18px",
+        card: "16px",
+        panel: "18px",
+        hero: "20px",
+      },
+      spacing: {
+        nav: "5rem",
+        "section-sm": "3.5rem",
+        section: "5rem",
       },
       letterSpacing: {
         tightest: "-0.045em",

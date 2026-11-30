@@ -19,10 +19,10 @@ export function Layout() {
   const isLogin = pathname === "/anmelden";
 
   return (
-    <div className="flex min-h-screen flex-col bg-light">
+    <div className="flex min-h-screen flex-col">
       <ScrollToTop />
       <Navbar />
-      <main className={cn("flex-1", !isHome && "pt-20")}>
+      <main className={cn("flex-1", !isHome && "pt-nav")}>
         <Outlet />
       </main>
       {!isLogin && <Footer />}

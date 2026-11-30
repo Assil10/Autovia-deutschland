@@ -84,8 +84,8 @@ export function AiPage() {
       />
 
       <div className="container py-10">
-        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1fr_300px]">
-          <div className="surface flex h-[min(75vh,760px)] min-h-[560px] flex-col overflow-hidden">
+        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+          <div className="surface flex h-[min(75vh,760px)] min-h-[560px] w-full min-w-0 flex-col overflow-hidden">
             <div className="flex items-center justify-between border-b border-silver-300 bg-navy-900 px-5 py-4 text-white">
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-sm bg-steel/20 text-steel-300">
@@ -231,7 +231,7 @@ export function AiPage() {
             </form>
           </div>
 
-          <aside className="space-y-5">
+          <aside className="min-w-0 space-y-5">
             <div className="surface p-5">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-steel" />

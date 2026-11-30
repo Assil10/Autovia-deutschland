@@ -6,6 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/contexts/ToastContext";
 import { getApiError } from "@/lib/api";
@@ -67,17 +68,16 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="container py-12">
-      <div className="mx-auto max-w-2xl">
-        <p className="label-caps">Kundenkonto</p>
-        <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-navy-900 sm:text-4xl">
-          Kostenlos registrieren.
-        </h1>
-        <p className="mt-3 text-sm leading-relaxed text-silver-600">
-          Speichern Sie Fahrzeuge auf Ihrer Merkliste, verwalten Sie Suchen und schreiben Sie Händler direkt an.
-        </p>
+    <>
+      <PageHeader
+        eyebrow="Kundenkonto"
+        title="Kostenlos registrieren."
+        description="Speichern Sie Fahrzeuge auf Ihrer Merkliste, verwalten Sie Suchen und schreiben Sie Händler direkt an."
+      />
 
-        <form className="surface mt-8 space-y-5 p-6 sm:p-8" onSubmit={form.handleSubmit(submit)} noValidate>
+      <div className="container py-12">
+        <div className="mx-auto max-w-2xl">
+          <form className="surface space-y-5 p-6 sm:p-8" onSubmit={form.handleSubmit(submit)} noValidate>
           {error && <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</div>}
 
           <div className="grid gap-5 sm:grid-cols-2">
@@ -129,7 +129,8 @@ export function RegisterPage() {
             Bereits registriert? <Link to="/anmelden" className="font-medium text-steel-700 underline underline-offset-2">Anmelden</Link>
           </p>
         </form>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

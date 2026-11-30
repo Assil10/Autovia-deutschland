@@ -49,8 +49,12 @@ export function DealerDetailPage() {
 
   return (
     <>
-      <section className="border-b border-white/10 bg-midnight text-white">
-        <div className="container py-12">
+      <section className="relative isolate overflow-hidden border-b border-white/10 bg-shell text-white">
+        <div className="mini-hero-media" aria-hidden="true">
+          <img src="/images/cars/car-29.jpg" alt="" className="mini-hero-image" />
+          <div className="mini-hero-overlay absolute inset-0" />
+        </div>
+        <div className="container relative py-12 sm:py-16">
           <Link to="/haendler" className="inline-flex items-center gap-1.5 text-xs text-silver-400 transition hover:text-white">
             <ArrowLeft className="h-3.5 w-3.5" /> Alle Händler
           </Link>

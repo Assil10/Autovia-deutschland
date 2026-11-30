@@ -48,7 +48,7 @@ export function HomePage() {
     <>
       <Hero manufacturers={manufacturers} />
 
-      <section className="border-b border-silver-500/30 bg-light py-16 sm:py-20">
+      <section className="section-soft border-b border-silver-500/30 py-16 sm:py-20">
         <div className="container">
           <SectionHeading
             eyebrow="Marken im Überblick"
@@ -86,7 +86,7 @@ export function HomePage() {
           )}
 
           {!featuredQuery.isLoading && featured.length === 0 && (
-            <div className="mt-4 rounded-lg border border-dashed border-silver-500/60 bg-white px-6 py-10 text-center text-sm text-silver-600">
+            <div className="mt-4 rounded-lg border border-dashed border-silver-500/60 bg-offwhite/80 px-6 py-10 text-center text-sm text-silver-600">
               Aktuell sind keine empfohlenen Fahrzeuge vorhanden.
             </div>
           )}
@@ -148,7 +148,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-silver-500/30 bg-white py-16 sm:py-20">
+      <section className="section-soft border-t border-silver-500/30 py-16 sm:py-20">
         <div className="container">
           <SectionHeading
             eyebrow="Unsere Partner"

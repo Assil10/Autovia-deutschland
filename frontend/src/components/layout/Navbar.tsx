@@ -30,7 +30,7 @@ export function Navbar() {
   const transparent = isHome && !scrolled;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -67,16 +67,14 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        transparent
-          ? "border-b border-white/10 bg-gradient-to-b from-midnight/55 to-midnight/10 backdrop-blur-sm"
-          : "border-b border-white/10 bg-midnight/85 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.8)] backdrop-blur-sm",
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300",
+        transparent ? "nav-transparent" : "nav-shell",
       )}
     >
       <div className="container flex h-20 items-center justify-between gap-6">
         <Logo light />
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Hauptnavigation">
+        <nav className="hidden min-w-0 items-center gap-1 xl:flex" aria-label="Hauptnavigation">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
@@ -99,7 +97,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1.5">
           <Link
             to="/vergleich"
             className="relative hidden h-9 w-9 items-center justify-center rounded-sm text-silver-400 transition hover:bg-white/5 hover:text-white sm:flex"
@@ -174,7 +172,7 @@ export function Navbar() {
           ) : (
             <Link
               to="/anmelden"
-              className="ml-1 hidden items-center gap-2 rounded-sm border border-white/25 px-4 py-2 text-[13px] font-medium text-white transition hover:border-white hover:bg-white hover:text-navy-900 sm:inline-flex"
+              className="nav-login ml-1 hidden sm:inline-flex"
             >
               <UserIcon className="h-4 w-4" /> Anmelden
             </Link>
@@ -183,7 +181,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="ml-1 flex h-9 w-9 items-center justify-center rounded-sm text-silver-300 transition hover:bg-white/5 hover:text-white lg:hidden"
+            className="ml-1 flex h-9 w-9 items-center justify-center rounded-sm text-silver-300 transition hover:bg-white/5 hover:text-white xl:hidden"
             aria-label="Menü öffnen"
           >
             <Menu className="h-5 w-5" />
@@ -192,7 +190,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-[60] bg-midnight lg:hidden">
+        <div className="fixed inset-0 z-[60] bg-shell xl:hidden">
           <div className="container flex h-20 items-center justify-between">
             <Logo light />
             <button
@@ -249,7 +247,7 @@ export function Navbar() {
             ) : (
               <Link
                 to="/anmelden"
-                className="mt-6 inline-flex h-12 items-center justify-center rounded-md bg-steel px-6 text-sm font-semibold text-white"
+                className="nav-login mt-6 min-h-12 w-full"
               >
                 Anmelden
               </Link>

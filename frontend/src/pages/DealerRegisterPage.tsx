@@ -6,6 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { Button } from "@/components/ui/Button";
 import { Input, Textarea } from "@/components/ui/Input";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/contexts/ToastContext";
 import { getApiError } from "@/lib/api";
@@ -43,17 +44,16 @@ export function DealerRegisterPage() {
   };
 
   return (
-    <div className="container grid gap-10 py-12 lg:grid-cols-[1fr_320px]">
-      <div>
-        <p className="label-caps">Für Händler</p>
-        <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-navy-900 sm:text-4xl">
-          Werden Sie AUTOVIA-Partner.
-        </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-silver-600">
-          Erstellen Sie Ihr Händlerkonto und präsentieren Sie Ihre Fahrzeuge auf Deutschlands neuem Premium-Marktplatz. Die Verifizierung erfolgt anschließend durch unser Team.
-        </p>
+    <>
+      <PageHeader
+        eyebrow="Für Händler"
+        title="Werden Sie AUTOVIA-Partner."
+        description="Erstellen Sie Ihr Händlerkonto und präsentieren Sie Ihre Fahrzeuge auf Deutschlands neuem Premium-Marktplatz. Die Verifizierung erfolgt anschließend durch unser Team."
+      />
 
-        <form className="surface mt-8 space-y-5 p-6 sm:p-8" onSubmit={form.handleSubmit(submit)} noValidate>
+      <div className="container grid gap-10 py-12 lg:grid-cols-[1fr_320px]">
+        <div>
+          <form className="surface space-y-5 p-6 sm:p-8" onSubmit={form.handleSubmit(submit)} noValidate>
           {error && <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</div>}
 
           <div className="flex items-center gap-2 border-b border-silver-300 pb-3">
@@ -106,6 +106,7 @@ export function DealerRegisterPage() {
           <p className="mt-2 text-xs leading-relaxed text-silver-400">Mit <code className="text-white">dealer@autovia.de</code> und <code className="text-white">Demo1234!</code> können Sie das Portal sofort ausprobieren.</p>
         </div>
       </aside>
-    </div>
+      </div>
+    </>
   );
 }
