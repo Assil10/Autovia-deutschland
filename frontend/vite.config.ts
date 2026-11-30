@@ -2,6 +2,8 @@ import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
 
+const backendPort = process.env.BACKEND_PORT || "8000";
+
 export default defineConfig({
   plugins: [react()],
   resolve: {
@@ -10,14 +12,14 @@ export default defineConfig({
     },
   },
   server: {
-    port: 5173,
+    port: 5174,
     proxy: {
       "/api": {
-        target: "http://127.0.0.1:8000",
+        target: `http://127.0.0.1:${backendPort}`,
         changeOrigin: true,
       },
       "/uploads": {
-        target: "http://127.0.0.1:8000",
+        target: `http://127.0.0.1:${backendPort}`,
         changeOrigin: true,
       },
     },

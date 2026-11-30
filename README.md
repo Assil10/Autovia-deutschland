@@ -36,46 +36,46 @@ Die API liegt unter dem Präfix `/api/v1`. Das Frontend nutzt im Dev-Modus den V
 
 Voraussetzungen: Python 3.11+ (empfohlen 3.12) und Node.js 20+ mit npm.
 
-### 1. Backend
+### Alles mit einem Befehl starten
 
 ```bash
-cd backend
-python -m venv .venv
-# Windows (PowerShell): .venv\Scripts\Activate.ps1
-# macOS/Linux:          source .venv/bin/activate
-python -m pip install -r requirements.txt
-
-# Lokale Konfiguration: SQLite ist bereits der Standard
-cp .env.example .env
-
-# Schema + synthetische Demo-Daten anlegen (idempotent)
-python seed.py
-
-uvicorn app.main:app --reload --port 8000
-```
-
-### 2. Frontend
-
-In einem zweiten Terminal:
-
-```bash
-cd frontend
-npm ci
-# frontend/.env.example kann unverändert bleiben: leeres VITE_API_URL nutzt den Vite-Proxy
-cp .env.example .env
 npm run dev
 ```
 
-### URLs
+Der Befehl im Projektstamm startet Backend und Frontend gemeinsam. Er legt fehlende `.env`-Dateien an, erzeugt bei Bedarf `backend/.venv`, installiert fehlende Python- und npm-Abhängigkeiten und erzeugt die Demo-Datenbank, falls sie noch nicht existiert. `Strg+C` beendet beide Dienste.
 
 | Zweck | URL |
 | --- | --- |
-| Frontend (Vite) | <http://localhost:5173> |
+| Frontend (Vite) | <http://localhost:5174> |
 | API-Basis | <http://localhost:8000/api/v1> |
 | Swagger UI | <http://localhost:8000/docs> |
 | ReDoc | <http://localhost:8000/redoc> |
 | OpenAPI-Schema | <http://localhost:8000/openapi.json> |
 | Healthcheck | <http://localhost:8000/health> oder <http://localhost:8000/api/v1/health> |
+
+Die Ports lassen sich bei Bedarf überschreiben (PowerShell: `$env:FRONTEND_PORT="5175"; npm run dev`, Bash: `FRONTEND_PORT=5175 npm run dev`; entsprechend für `BACKEND_PORT`).
+
+### Manuell starten (optional)
+
+```bash
+# Backend
+cd backend
+python -m venv .venv
+# Windows (PowerShell): .venv\Scripts\Activate.ps1
+# macOS/Linux:          source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
+python seed.py
+uvicorn app.main:app --reload --port 8000
+```
+
+```bash
+# Frontend (zweites Terminal)
+cd frontend
+npm ci
+cp .env.example .env
+npm run dev
+```
 
 ### Demo-Konten
 
@@ -118,6 +118,7 @@ Die Compose-Datei und die Dockerfiles sind als Vorlage erstellt und in dieser Au
 
 | Befehl | Ort | Zweck |
 | --- | --- | --- |
+| `npm run dev` | Projektstamm | Backend + Frontend gemeinsam starten |
 | `python -m pip install -r requirements.txt` | `backend/` | Backend-Abhängigkeiten installieren |
 | `python seed.py` | `backend/` | Demo-Daten neu/anlegen (idempotent) |
 | `uvicorn app.main:app --reload --port 8000` | `backend/` | API im Entwicklungsmodus |
@@ -125,7 +126,7 @@ Die Compose-Datei und die Dockerfiles sind als Vorlage erstellt und in dieser Au
 | `python -m pytest -q` | `backend/` | Backend-Tests; CI toleriert nur Exit 5 (keine Tests), keine Fehlschläge |
 | `alembic upgrade head` | `backend/` | Migrationen anwenden |
 | `npm ci` | `frontend/` | Frontend-Abhängigkeiten aus Lockfile |
-| `npm run dev` | `frontend/` | Vite-Dev-Server auf Port 5173 |
+| `npm run dev` | `frontend/` | Vite-Dev-Server auf Port 5174 |
 | `npx tsc -b` | `frontend/` | Typecheck |
 | `npm run build` | `frontend/` | Typecheck + Produktions-Build nach `dist/` |
 | `npm run test:run` | `frontend/` | Vitest einmalig (CI nutzt `--passWithNoTests`) |
@@ -143,7 +144,7 @@ Die Root-`.env.example` enthält alle Variablen. Wichtige Werte:
 | `SECRET_KEY` | Platzhalter | JWT-Signatur; in Produktion zufällig generieren |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | `10080` | Gültigkeit der Zugriffstokens |
 | `DATABASE_URL` | `sqlite:///./autovia.db` | SQLAlchemy-URL; Compose überschreibt auf Postgres |
-| `CORS_ORIGINS` | `localhost:5173`, `127.0.0.1:5173`, `localhost:8080`, `127.0.0.1:8080` | Erlaubte Browser-Origins (komma-getrennt) |
+| `CORS_ORIGINS` | `localhost:5174`, `127.0.0.1:5174`, `localhost:5173`, `127.0.0.1:5173`, `localhost:8080`, `127.0.0.1:8080` | Erlaubte Browser-Origins (komma-getrennt) |
 | `UPLOAD_DIR` | `./uploads` | Lokales Upload-Verzeichnis; Compose: `/var/data/uploads` |
 | `MAX_UPLOAD_MB` | `8` | Serverseitiges Upload-Limit |
 | `OPENAI_API_KEY` | leer | Optional; leer = lokaler deterministischer Assistent |

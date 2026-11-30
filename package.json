@@ -1,0 +1,13 @@
+{
+  "name": "autovia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AUTOVIA – Automarkt Deutschland (Frontend + Backend Dev-Server)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs"
+  }
+}

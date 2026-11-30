@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const backendUrl = process.env.E2E_BACKEND_URL ?? "http://127.0.0.1:8000";
-const frontendUrl = process.env.E2E_FRONTEND_URL ?? "http://127.0.0.1:5173";
+const frontendUrl = process.env.E2E_FRONTEND_URL ?? "http://127.0.0.1:5174";
 
 export default defineConfig({
   testDir: "./e2e",

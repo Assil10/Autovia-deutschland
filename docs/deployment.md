@@ -67,7 +67,7 @@ Falls Render in Ihrem Setup keinen separaten Build-Kontext anbietet, Variante B 
 | `SECRET_KEY` | langer Zufallswert, z. B. `python -c "import secrets; print(secrets.token_urlsafe(48))"` |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | `10080` |
 | `DATABASE_URL` | `postgresql+psycopg://<user>:<pass>@<host>:5432/<db>` aus Schritt 1 |
-| `CORS_ORIGINS` | `https://<frontend>.vercel.app` (zusätzlich Preview-URLs und `http://localhost:5173`, falls lokal gegen Prod-API entwickelt wird) |
+| `CORS_ORIGINS` | `https://<frontend>.vercel.app` (zusätzlich Preview-URLs und `http://localhost:5174`, falls lokal gegen Prod-API entwickelt wird) |
 | `UPLOAD_DIR` | `/var/data/uploads` (mit Render Disk gemountet) |
 | `MAX_UPLOAD_MB` | `8` |
 | `AUTO_CREATE_DB` | `false` (Schema über Alembic) |
@@ -133,7 +133,7 @@ VITE_API_URL=https://<backend>.onrender.com/api/v1
 
 Danach sind direkte Aufrufe wie `/fahrzeuge` oder `/anmelden` möglich. Statische Assets werden von Vercel weiterhin ausgeliefert.
 
-5. CORS im Backend um die Vercel-Domain ergänzen, sonst blockiert der Browser die Requests. Für lokale Entwicklung gegen die Produktions-API `http://localhost:5173` temporär mit aufnehmen.
+5. CORS im Backend um die Vercel-Domain ergänzen, sonst blockiert der Browser die Requests. Für lokale Entwicklung gegen die Produktions-API `http://localhost:5174` temporär mit aufnehmen.
 
 ---
 
