@@ -13,7 +13,7 @@ AUTOVIA ist ein deutschsprachiger **Demo-Automarktplatz**: Fahrzeugsuche, Händl
 | ![Fahrzeugdetail](docs/screenshots/03-fahrzeugdetail.png) | ![Händlerübersicht](docs/screenshots/04-haendler.png) |
 | *Inserat mit Galerie, Ausstattung und Finanzierung* | *Händlerverzeichnis mit Profilen* |
 | ![Finanzierungsrechner](docs/screenshots/05-finanzierung.png) | ![Anmeldung](docs/screenshots/06-anmeldung.png) |
-| *Monatliche Rate und Tilgungsplan* | *Helle Anmeldung vor Fahrzeugkulisse* |
+| *Monatliche Rate und Tilgungsplan* | *Cinematic-Anmeldung mit Glaskarte* |
 | ![KI-Assistent](docs/screenshots/07-ki-assistent.png) | |
 | *Datenbankgestützte Fahrzeugempfehlungen* | |
 

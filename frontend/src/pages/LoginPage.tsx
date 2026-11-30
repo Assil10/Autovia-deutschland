@@ -1,5 +1,18 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  ChevronDown,
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  Mail,
+  ShieldCheck,
+  Sparkles,
+  Store,
+  Tag,
+  UserRound,
+} from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
@@ -8,6 +21,7 @@ import { Button } from "@/components/ui/Button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/contexts/ToastContext";
 import { getApiError } from "@/lib/api";
+import { cn } from "@/lib/utils";
 
 const loginSchema = z.object({
   email: z.string().email("Bitte geben Sie eine gültige E-Mail-Adresse ein."),
@@ -15,38 +29,101 @@ const loginSchema = z.object({
 });
 type LoginValues = z.infer<typeof loginSchema>;
 
+const CAR_IMAGE = "/images/cars/car-11.jpg";
+
 const DEMO_ACCOUNTS = [
-  { label: "Kunde", email: "customer@autovia.de" },
-  { label: "Händler", email: "dealer@autovia.de" },
-  { label: "Administrator", email: "admin@autovia.de" },
+  { label: "Kunde", email: "customer@autovia.de", icon: UserRound },
+  { label: "Händler", email: "dealer@autovia.de", icon: Store },
+  { label: "Administrator", email: "admin@autovia.de", icon: ShieldCheck },
 ];
 
-const inputClasses =
-  "h-12 w-full rounded-md border border-silver-500/70 bg-white px-3.5 text-sm text-navy-900 placeholder:text-silver-600 transition focus:border-steel focus:outline-none focus:ring-2 focus:ring-steel/20";
+const FEATURES = [
+  { icon: BadgeCheck, label: "Geprüfte Händler" },
+  { icon: Tag, label: "Transparente Preise" },
+  { icon: Sparkles, label: "AUTOVIA AI Fahrzeugberatung" },
+];
 
-function CarScene({ compact = false }: { compact?: boolean }) {
+const STATS = [
+  { value: "500+", label: "Fahrzeuge" },
+  { value: "15", label: "geprüfte Händler" },
+  { value: "100%", label: "Demo-Daten" },
+];
+
+function VisualScene({ compact = false }: { compact?: boolean }) {
   return (
-    <div className={`relative overflow-hidden bg-midnight ${compact ? "h-40" : "h-full"}`}>
+    <div className={cn("auth-visual relative overflow-hidden bg-midnight", compact ? "h-36" : "h-full")}>
       <img
-        src="/images/cars/car-27.jpg"
+        src={CAR_IMAGE}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover object-center"
+        className="auth-ken-burns absolute inset-0 h-full w-full object-cover object-center"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-midnight/80 via-midnight/15 to-midnight/50" />
-      <div className="absolute inset-0 bg-gradient-to-t from-midnight/70 via-transparent to-transparent" />
-      {!compact && (
-        <div className="absolute inset-x-0 bottom-0 p-10 text-white sm:p-12">
-          <div className="mb-5 flex items-center gap-3">
-            <span className="h-px w-10 bg-steel-300" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-steel-300">
-              AUTOVIA Marktplatz
-            </span>
-          </div>
-          <p className="max-w-sm font-display text-2xl font-semibold leading-snug sm:text-3xl">
+      <div className="auth-visual-overlay absolute inset-0" />
+
+      {compact ? (
+        <div className="absolute inset-x-0 bottom-3 px-5">
+          <p className="font-display text-lg font-semibold tracking-tight text-white">
             Ihr nächster Wagen beginnt hier.
           </p>
         </div>
+      ) : (
+        <>
+          <div
+            className="auth-spec-chip absolute right-7 top-7 flex items-center gap-2.5 px-3 py-2 text-xs text-white animate-fade-up motion-reduce:animate-none"
+            style={{ animationDelay: "140ms" }}
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-steel-300 opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-steel-300" />
+            </span>
+            <span className="font-medium tracking-wide">Audi R8 · 5.2 V10 · 620 PS</span>
+          </div>
+
+          <div className="absolute inset-x-0 bottom-[9%] px-8 lg:px-10">
+            <div className="max-w-[620px]">
+              <div
+                className="mb-4 flex items-center gap-3 animate-fade-up motion-reduce:animate-none"
+                style={{ animationDelay: "60ms" }}
+              >
+                <span className="h-px w-10 bg-steel-300" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-steel-300">
+                  AUTOVIA Marktplatz
+                </span>
+              </div>
+
+              <h2
+                className="font-display text-[clamp(2.2rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-tight text-white animate-fade-up motion-reduce:animate-none"
+                style={{ animationDelay: "120ms" }}
+              >
+                Ihr nächster Wagen <span className="auth-gradient-text">beginnt hier.</span>
+              </h2>
+
+              <div
+                className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-medium text-silver-200 animate-fade-up motion-reduce:animate-none"
+                style={{ animationDelay: "200ms" }}
+              >
+                {FEATURES.map(({ icon: Icon, label }) => (
+                  <span key={label} className="flex items-center gap-2">
+                    <Icon className="h-4 w-4 text-steel-300" aria-hidden="true" />
+                    {label}
+                  </span>
+                ))}
+              </div>
+
+              <div
+                className="mt-5 grid grid-cols-3 gap-3 animate-fade-up motion-reduce:animate-none"
+                style={{ animationDelay: "280ms" }}
+              >
+                {STATS.map((stat) => (
+                  <div key={stat.label} className="auth-glass-card px-3.5 py-3">
+                    <p className="font-display text-lg font-semibold leading-none text-white sm:text-xl">{stat.value}</p>
+                    <p className="mt-1.5 text-[11px] leading-tight text-silver-300">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </>
       )}
     </div>
   );
@@ -81,86 +158,97 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-5rem)] bg-white">
-      <div className="lg:hidden">
-        <CarScene compact />
-      </div>
-
-      <div className="grid min-h-[calc(100vh-5rem)] lg:grid-cols-[minmax(0,1.25fr)_minmax(420px,0.75fr)]">
-        <div className="hidden lg:block">
-          <CarScene />
+    <div className="auth-shell min-h-[calc(100vh-5rem)] bg-ink lg:h-[calc(100vh-5rem)] lg:overflow-hidden">
+      <div className="grid min-h-[calc(100vh-5rem)] grid-cols-1 lg:h-full lg:grid-cols-[58%_42%]">
+        <div className="lg:hidden">
+          <VisualScene compact />
         </div>
 
-        <div className="flex items-center justify-center px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
-          <div className="w-full max-w-[420px] rounded-xl border border-silver-500/40 bg-white p-7 shadow-card sm:p-9">
-            <div className="mb-6 flex items-center gap-3">
-              <span className="h-px w-9 bg-steel" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-steel-700">
-                Willkommen zurück
-              </span>
+        <div className="hidden lg:block">
+          <VisualScene />
+        </div>
+
+        <div className="auth-form-side relative flex items-center justify-center px-5 py-8 sm:px-8 lg:px-10 lg:py-6">
+          <div
+            className="auth-panel relative w-full max-w-[420px] p-6 animate-fade-up motion-reduce:animate-none sm:p-7"
+            style={{ animationDelay: "80ms" }}
+          >
+            <div className="mb-4 flex items-center gap-3">
+              <span className="h-px w-9 bg-[var(--auth-accent)]" />
+              <span className="auth-eyebrow">Willkommen zurück</span>
             </div>
 
-            <h1 className="font-display text-3xl font-semibold tracking-tight text-navy-900">Melden Sie sich an.</h1>
-            <p className="mt-2.5 text-sm leading-relaxed text-silver-600">
+            <h1 className="font-display text-[30px] font-semibold leading-tight tracking-tight text-[var(--auth-text)]">
+              Melden Sie sich an.
+            </h1>
+            <p className="auth-muted mt-2 text-[13px] leading-relaxed">
               Verwalten Sie Ihre Merkliste, gespeicherten Suchen und Anfragen.
             </p>
 
-            <form className="mt-7 space-y-4" onSubmit={form.handleSubmit(submit)} noValidate>
+            <form className="mt-6 space-y-3.5" onSubmit={form.handleSubmit(submit)} noValidate>
               {error && (
-                <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+                <div className="auth-error rounded-md border px-3.5 py-2.5 text-[13px]" role="alert">
                   {error}
                 </div>
               )}
 
               <div>
-                <label htmlFor="email" className="mb-1.5 block text-[13px] font-medium text-navy-800">
+                <label htmlFor="email" className="auth-label mb-1.5 block">
                   E-Mail-Adresse
                 </label>
                 <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-silver-600" />
+                  <Mail
+                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--auth-soft)]"
+                    aria-hidden="true"
+                  />
                   <input
                     id="email"
                     type="email"
                     autoComplete="email"
                     placeholder="ihre@email.de"
                     aria-invalid={Boolean(form.formState.errors.email)}
-                    className={`${inputClasses} pl-11`}
+                    className="auth-input pl-11 pr-3"
                     {...form.register("email")}
                   />
                 </div>
                 {form.formState.errors.email && (
-                  <p className="mt-1.5 text-xs text-red-600" role="alert">
+                  <p className="mt-1.5 text-[11px] text-[var(--auth-error)]" role="alert">
                     {form.formState.errors.email.message}
                   </p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="password" className="mb-1.5 block text-[13px] font-medium text-navy-800">
+                <label htmlFor="password" className="auth-label mb-1.5 block">
                   Passwort
                 </label>
                 <div className="relative">
-                  <LockKeyhole className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-silver-600" />
+                  <LockKeyhole
+                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--auth-soft)]"
+                    aria-hidden="true"
+                  />
                   <input
                     id="password"
                     type={showPassword ? "text" : "password"}
                     autoComplete="current-password"
                     placeholder="••••••••"
                     aria-invalid={Boolean(form.formState.errors.password)}
-                    className={`${inputClasses} pl-11 pr-12`}
+                    className="auth-input pl-11 pr-20"
                     {...form.register("password")}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((value) => !value)}
-                    className="absolute right-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-sm text-silver-600 transition hover:bg-silver-200 hover:text-navy-900"
+                    className="auth-toggle absolute right-2 top-1/2 flex h-9 -translate-y-1/2 items-center gap-1.5 rounded-md px-2 text-[11px] font-medium"
                     aria-label={showPassword ? "Passwort verbergen" : "Passwort anzeigen"}
+                    title={showPassword ? "Passwort verbergen" : "Passwort anzeigen"}
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    <span className="hidden sm:inline">{showPassword ? "Verbergen" : "Anzeigen"}</span>
                   </button>
                 </div>
                 {form.formState.errors.password && (
-                  <p className="mt-1.5 text-xs text-red-600" role="alert">
+                  <p className="mt-1.5 text-[11px] text-[var(--auth-error)]" role="alert">
                     {form.formState.errors.password.message}
                   </p>
                 )}
@@ -168,9 +256,10 @@ export function LoginPage() {
 
               <Button
                 type="submit"
-                variant="dark"
+                variant="ghost"
                 size="lg"
-                className="w-full"
+                className="auth-primary w-full transition-[transform,box-shadow,filter] duration-200 focus-visible:ring-steel-300 focus-visible:ring-offset-0"
+                style={{ backgroundImage: "linear-gradient(135deg, #6685AB 0%, #3D5470 100%)" }}
                 disabled={form.formState.isSubmitting}
               >
                 {form.formState.isSubmitting ? (
@@ -183,44 +272,55 @@ export function LoginPage() {
               </Button>
             </form>
 
-            <div className="mt-6 space-y-1.5 text-center text-sm text-silver-600">
+            <div className="auth-muted mt-5 space-y-1 text-center text-[13px]">
               <p>
                 Noch kein Konto?{" "}
-                <Link to="/registrieren" className="font-medium text-steel-700 underline underline-offset-2">
+                <Link to="/registrieren" className="auth-link font-medium">
                   Jetzt registrieren
                 </Link>
               </p>
               <p>
                 Händler?{" "}
-                <Link to="/haendler-registrieren" className="font-medium text-steel-700 underline underline-offset-2">
+                <Link to="/haendler-registrieren" className="auth-link font-medium">
                   Händlerkonto erstellen
                 </Link>
               </p>
             </div>
 
-            <div className="mt-7 border-t border-silver-300 pt-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-steel-700">Demo-Zugänge</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-silver-600">
+            <details className="auth-demo group mt-5 border-t border-[var(--auth-border)] pt-4" open>
+              <summary className="auth-demo-summary flex cursor-pointer list-none items-center justify-between">
+                <span className="auth-eyebrow">Demo-Zugänge</span>
+                <ChevronDown
+                  className="h-3.5 w-3.5 text-[var(--auth-soft)] transition-transform duration-200 group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <p className="auth-muted mt-2 text-[11px] leading-relaxed">
                 Passwort für alle Demo-Konten:{" "}
-                <code className="rounded-sm bg-silver-200 px-1.5 py-0.5 font-semibold text-navy-900">Demo1234!</code>
+                <code className="auth-code rounded-sm px-1.5 py-0.5 font-semibold">Demo1234!</code>
               </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {DEMO_ACCOUNTS.map((account) => (
-                  <button
-                    key={account.email}
-                    type="button"
-                    onClick={() => {
-                      form.setValue("email", account.email);
-                      form.setValue("password", "Demo1234!");
-                      void submit({ email: account.email, password: "Demo1234!" });
-                    }}
-                    className="rounded-md border border-silver-500/70 bg-white px-3 py-2 text-xs font-medium text-navy-800 transition hover:border-steel hover:bg-steel/5"
-                  >
-                    Als {account.label} anmelden
-                  </button>
-                ))}
+              <div className="mt-3 flex flex-wrap gap-2">
+                {DEMO_ACCOUNTS.map((account) => {
+                  const Icon = account.icon;
+                  return (
+                    <button
+                      key={account.email}
+                      type="button"
+                      onClick={() => {
+                        form.setValue("email", account.email);
+                        form.setValue("password", "Demo1234!");
+                        void submit({ email: account.email, password: "Demo1234!" });
+                      }}
+                      className="auth-pill flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[11px] font-medium transition-colors"
+                      aria-label={`Als ${account.label} anmelden`}
+                    >
+                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      {account.label}
+                    </button>
+                  );
+                })}
               </div>
-            </div>
+            </details>
           </div>
         </div>
       </div>

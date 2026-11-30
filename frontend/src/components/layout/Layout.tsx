@@ -16,6 +16,7 @@ function ScrollToTop() {
 export function Layout() {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
+  const isLogin = pathname === "/anmelden";
 
   return (
     <div className="flex min-h-screen flex-col bg-light">
@@ -24,7 +25,7 @@ export function Layout() {
       <main className={cn("flex-1", !isHome && "pt-20")}>
         <Outlet />
       </main>
-      <Footer />
+      {!isLogin && <Footer />}
       <CompareBar />
     </div>
   );
