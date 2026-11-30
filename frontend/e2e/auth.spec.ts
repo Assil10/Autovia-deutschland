@@ -7,7 +7,7 @@ test("Demo-Kunde kann sich anmelden und sieht sein Konto", async ({ page }) => {
   await page.getByRole("button", { name: "Als Kunde anmelden" }).click();
 
   await expect(page).toHaveURL(/\/konto$/);
-  await expect(page.getByRole("heading", { name: "Hallo, Sophie." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Willkommen zurück, Sophie." })).toBeVisible();
   await expect(page.getByRole("complementary").getByText("customer@autovia.de")).toBeVisible();
 });
 

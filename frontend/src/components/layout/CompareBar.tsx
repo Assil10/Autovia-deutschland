@@ -7,7 +7,7 @@ export function CompareBar() {
   if (count === 0) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-navy-900/95 text-white shadow-[0_-10px_30px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md">
+    <div className="global-compare-bar fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-navy-900/95 text-white shadow-[0_-10px_30px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md">
       <div className="container flex h-16 items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <span className="flex h-9 w-9 items-center justify-center rounded-sm bg-steel/20 text-steel-300">
