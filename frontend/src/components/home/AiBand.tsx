@@ -15,7 +15,7 @@ export function AiBand() {
             <Sparkles className="h-3.5 w-3.5" /> AUTOVIA AI
           </div>
           <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
-            Beschreiben Sie Ihr Fahrzeug.
+            Beschreiben Sie Ihr Fahrzeug.{" "}
             <br />
             Wir finden es.
           </h2>

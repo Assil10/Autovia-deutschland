@@ -48,11 +48,11 @@ export function HomePage() {
     <>
       <Hero manufacturers={manufacturers} />
 
-      <section className="border-b border-silver-500/30 bg-light py-12 sm:py-16">
+      <section className="border-b border-silver-500/30 bg-light py-16 sm:py-20">
         <div className="container">
           <SectionHeading
             eyebrow="Marken im Überblick"
-            title="Finde die Marke, die zu dir passt."
+            title="Finden Sie die Marke, die zu Ihnen passt."
             description="Von deutschen Klassikern bis zu elektrischen Innovationen – wähle aus 20 führenden Herstellern."
             link="/fahrzeuge"
             linkLabel="Alle Fahrzeuge"
@@ -65,7 +65,7 @@ export function HomePage() {
       <section className="py-16 sm:py-20">
         <div className="container">
           <SectionHeading
-            eyebrow="Empfohlen für dich"
+            eyebrow="Empfohlen für Sie"
             title="Ausgewählte Fahrzeuge"
             description="Handverlesene Inserate aus unserem Bestand – mit vollständigen Daten und transparenten Preisen."
             link="/fahrzeuge?sort=relevance"
@@ -99,7 +99,7 @@ export function HomePage() {
             <div className="max-w-2xl">
               <p className="label-caps text-steel-300">So funktioniert AUTOVIA</p>
               <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                Drei Schritte zu deinem nächsten Auto.
+                Drei Schritte zu Ihrem nächsten Auto.
               </h2>
             </div>
             <Link to="/ai" className="inline-flex items-center gap-2 text-sm font-medium text-silver-400 transition hover:text-white">
@@ -124,7 +124,7 @@ export function HomePage() {
                 step: "03",
                 icon: ArrowRight,
                 title: "Direkt anfragen",
-                text: "Kontaktiere den geprüften Händler und berechne deine monatliche Rate in wenigen Sekunden.",
+                text: "Kontaktieren Sie den geprüften Händler und berechnen Sie Ihre monatliche Rate in wenigen Sekunden.",
               },
             ].map((item) => (
               <div key={item.step} className="relative overflow-hidden rounded-lg border border-white/10 bg-navy-900/60 p-6">
@@ -170,12 +170,12 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="bg-navy-900 py-14 text-white">
+      <section className="bg-navy-900 py-16 text-white sm:py-20">
         <div className="container flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="label-caps text-steel-300">Bereit für dein nächstes Fahrzeug?</p>
+            <p className="label-caps text-steel-300">Bereit für Ihr nächstes Fahrzeug?</p>
             <h2 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">
-              Über 500 Fahrzeuge warten auf dich.
+              Über 500 Fahrzeuge warten auf Sie.
             </h2>
           </div>
           <Link

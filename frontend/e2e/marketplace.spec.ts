@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("Marktplatz synchronisiert Filter und Sortierung mit der URL", async ({ page }) => {
   await page.goto("/fahrzeuge?manufacturer=bmw&price_max=30000");
 
-  await expect(page.getByRole("heading", { name: "Finde dein nächstes Fahrzeug." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Finden Sie Ihr nächstes Fahrzeug." })).toBeVisible();
   await expect(page.getByLabel("Sortierung")).toBeVisible();
   await expect(page.locator("article").first()).toBeVisible();
   await expect(page).toHaveURL(/manufacturer=bmw/);

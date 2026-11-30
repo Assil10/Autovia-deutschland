@@ -17,7 +17,7 @@ export function Hero({ manufacturers }: { manufacturers: Manufacturer[] }) {
       </div>
 
       <div className="container relative flex min-h-[92vh] flex-col justify-center pb-52 pt-32 sm:pb-56">
-        <div className="max-w-2xl animate-fade-up">
+        <div className="max-w-3xl animate-fade-up">
           <div className="mb-6 flex items-center gap-3">
             <span className="h-px w-10 bg-steel-300" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-steel-300">
@@ -25,8 +25,8 @@ export function Hero({ manufacturers }: { manufacturers: Manufacturer[] }) {
             </span>
           </div>
 
-          <h1 className="font-display text-[44px] font-semibold leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-[72px]">
-            Finde dein
+          <h1 className="font-display text-[40px] font-semibold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-[64px]">
+            Finden Sie Ihr{" "}
             <br />
             nächstes Fahrzeug.
           </h1>

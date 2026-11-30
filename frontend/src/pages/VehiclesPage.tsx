@@ -109,7 +109,7 @@ export function VehiclesPage() {
     <>
       <PageHeader
         eyebrow="Fahrzeugkatalog"
-        title="Finde dein nächstes Fahrzeug."
+        title="Finden Sie Ihr nächstes Fahrzeug."
         description="Durchsuchen Sie 500 geprüfte Neu- und Gebrauchtwagen. Alle Filter lassen sich direkt in der URL teilen."
       />
 

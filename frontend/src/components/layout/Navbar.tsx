@@ -69,8 +69,8 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         transparent
-          ? "border-b border-white/10 bg-gradient-to-b from-midnight/70 to-transparent"
-          : "border-b border-white/10 bg-midnight/95 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md",
+          ? "border-b border-white/10 bg-gradient-to-b from-midnight/55 to-midnight/10 backdrop-blur-sm"
+          : "border-b border-white/10 bg-midnight/85 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.8)] backdrop-blur-sm",
       )}
     >
       <div className="container flex h-20 items-center justify-between gap-6">

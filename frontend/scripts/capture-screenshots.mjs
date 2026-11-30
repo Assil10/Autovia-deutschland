@@ -63,7 +63,11 @@ try {
     await p.getByText(/Finanzierung/i).first().waitFor();
   });
 
-  await shoot(page, "06-ki-assistent.png", `${baseUrl}/ai`, async (p) => {
+  await shoot(page, "06-anmeldung.png", `${baseUrl}/anmelden`, async (p) => {
+    await p.getByRole("heading", { name: "Melden Sie sich an." }).waitFor();
+  });
+
+  await shoot(page, "07-ki-assistent.png", `${baseUrl}/ai`, async (p) => {
     await p
       .locator("aside")
       .getByRole("button", { name: /zuverlässigen Kombi/ })
