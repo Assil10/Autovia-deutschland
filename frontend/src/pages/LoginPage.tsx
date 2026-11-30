@@ -1,16 +1,13 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ArrowRight,
-  BadgeCheck,
   ChevronDown,
   Eye,
   EyeOff,
   LockKeyhole,
   Mail,
   ShieldCheck,
-  Sparkles,
   Store,
-  Tag,
   UserRound,
 } from "lucide-react";
 import { useState } from "react";
@@ -37,18 +34,6 @@ const DEMO_ACCOUNTS = [
   { label: "Administrator", email: "admin@autovia.de", icon: ShieldCheck },
 ];
 
-const FEATURES = [
-  { icon: BadgeCheck, label: "Geprüfte Händler" },
-  { icon: Tag, label: "Transparente Preise" },
-  { icon: Sparkles, label: "AUTOVIA AI Fahrzeugberatung" },
-];
-
-const STATS = [
-  { value: "500+", label: "Fahrzeuge" },
-  { value: "15", label: "geprüfte Händler" },
-  { value: "100%", label: "Demo-Daten" },
-];
-
 function VisualScene({ compact = false }: { compact?: boolean }) {
   return (
     <div className={cn("auth-visual relative overflow-hidden bg-midnight", compact ? "h-36" : "h-full")}>
@@ -67,63 +52,14 @@ function VisualScene({ compact = false }: { compact?: boolean }) {
           </p>
         </div>
       ) : (
-        <>
-          <div
-            className="auth-spec-chip absolute right-7 top-7 flex items-center gap-2.5 px-3 py-2 text-xs text-white animate-fade-up motion-reduce:animate-none"
-            style={{ animationDelay: "140ms" }}
+        <div className="absolute inset-x-0 bottom-[9%] px-8 lg:px-10">
+          <h2
+            className="max-w-[620px] font-display text-[clamp(2.2rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-tight text-white animate-fade-up motion-reduce:animate-none"
+            style={{ animationDelay: "120ms" }}
           >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-steel-300 opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-steel-300" />
-            </span>
-            <span className="font-medium tracking-wide">Audi R8 · 5.2 V10 · 620 PS</span>
-          </div>
-
-          <div className="absolute inset-x-0 bottom-[9%] px-8 lg:px-10">
-            <div className="max-w-[620px]">
-              <div
-                className="mb-4 flex items-center gap-3 animate-fade-up motion-reduce:animate-none"
-                style={{ animationDelay: "60ms" }}
-              >
-                <span className="h-px w-10 bg-steel-300" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-steel-300">
-                  AUTOVIA Marktplatz
-                </span>
-              </div>
-
-              <h2
-                className="font-display text-[clamp(2.2rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-tight text-white animate-fade-up motion-reduce:animate-none"
-                style={{ animationDelay: "120ms" }}
-              >
-                Ihr nächster Wagen <span className="auth-gradient-text">beginnt hier.</span>
-              </h2>
-
-              <div
-                className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-medium text-silver-200 animate-fade-up motion-reduce:animate-none"
-                style={{ animationDelay: "200ms" }}
-              >
-                {FEATURES.map(({ icon: Icon, label }) => (
-                  <span key={label} className="flex items-center gap-2">
-                    <Icon className="h-4 w-4 text-steel-300" aria-hidden="true" />
-                    {label}
-                  </span>
-                ))}
-              </div>
-
-              <div
-                className="mt-5 grid grid-cols-3 gap-3 animate-fade-up motion-reduce:animate-none"
-                style={{ animationDelay: "280ms" }}
-              >
-                {STATS.map((stat) => (
-                  <div key={stat.label} className="auth-glass-card px-3.5 py-3">
-                    <p className="font-display text-lg font-semibold leading-none text-white sm:text-xl">{stat.value}</p>
-                    <p className="mt-1.5 text-[11px] leading-tight text-silver-300">{stat.label}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </>
+            Ihr nächster Wagen <span className="auth-gradient-text">beginnt hier.</span>
+          </h2>
+        </div>
       )}
     </div>
   );

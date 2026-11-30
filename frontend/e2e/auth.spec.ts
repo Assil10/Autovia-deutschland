@@ -40,6 +40,9 @@ for (const viewport of [
 
     const label = await page.getByText("Willkommen zurück").boundingBox();
     expect(label?.y ?? 0).toBeGreaterThanOrEqual(80);
+
+    const navbarBlur = await page.locator("header").evaluate((el) => getComputedStyle(el).backdropFilter);
+    expect(navbarBlur).toContain("blur");
   });
 }
 

@@ -27,7 +27,8 @@ export function Navbar() {
   const menuRef = useRef<HTMLDivElement>(null);
 
   const isHome = location.pathname === "/";
-  const transparent = isHome && !scrolled;
+  const isLogin = location.pathname === "/anmelden";
+  const transparent = isLogin || (isHome && !scrolled);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);

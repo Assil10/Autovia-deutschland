@@ -127,7 +127,6 @@
     --auth-surface-start: #0b1220;
     --auth-surface-end: #111827;
     --auth-panel: rgba(255, 255, 255, 0.055);
-    --auth-panel-hover: rgba(255, 255, 255, 0.085);
     --auth-border: rgba(255, 255, 255, 0.08);
     --auth-text: #f4f7fb;
     --auth-muted: #c3d2e2;
@@ -149,7 +148,6 @@
       --auth-surface-start: #f5f6f8;
       --auth-surface-end: #eaf0f6;
       --auth-panel: rgba(255, 255, 255, 0.68);
-      --auth-panel-hover: rgba(255, 255, 255, 0.88);
       --auth-border: rgba(17, 25, 37, 0.1);
       --auth-text: #111925;
       --auth-muted: #4f6b8e;
@@ -323,29 +321,6 @@
     color: transparent;
   }
 
-  .auth-glass-card,
-  .auth-spec-chip {
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.07);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  }
-
-  .auth-glass-card {
-    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-  }
-
-  .auth-glass-card:hover {
-    border-color: rgba(157, 180, 206, 0.45);
-    background: rgba(255, 255, 255, 0.1);
-    transform: translateY(-3px);
-  }
-
-  .auth-spec-chip {
-    border-radius: 999px;
-  }
 }
 
 @keyframes auth-ken-burns {
@@ -372,7 +347,6 @@
     transform: none !important;
   }
 
-  .auth-glass-card:hover,
   .auth-primary:hover,
   .auth-primary:active {
     transform: none !important;
