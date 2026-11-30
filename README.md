@@ -14,8 +14,10 @@ AUTOVIA ist ein deutschsprachiger **Demo-Automarktplatz**: Fahrzeugsuche, Händl
 | *Inserat mit Galerie, Ausstattung und Finanzierung* | *Händlerverzeichnis mit Profilen* |
 | ![Finanzierungsrechner](docs/screenshots/05-finanzierung.png) | ![Anmeldung](docs/screenshots/06-anmeldung.png) |
 | *Monatliche Rate und Tilgungsplan* | *Anmeldung vor roter Fahrzeugkulisse* |
-| ![KI-Assistent](docs/screenshots/07-ki-assistent.png) | |
-| *Datenbankgestützte Fahrzeugempfehlungen* | |
+| ![KI-Assistent](docs/screenshots/07-ki-assistent.png) | ![Konto-Übersicht](docs/screenshots/08-konto.png) |
+| *Datenbankgestützte Fahrzeugempfehlungen* | *Konto-Übersicht mit Kennzahlen, Favoriten und Anfragen* |
+| ![Merkliste](docs/screenshots/09-merkliste.png) | |
+| *Merkliste mit Filtern, Vergleich, Notizen und Anfragen* | |
 
 Die Bilder wurden mit `npm run screenshots` aus der laufenden Demo erzeugt (Voraussetzung: Backend auf `:8000` und Frontend auf `:5174`).
 

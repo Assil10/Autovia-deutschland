@@ -76,6 +76,18 @@ try {
       .click();
     await p.getByText(/AUTOVIA-Datenbank/).last().waitFor({ timeout: 20_000 });
   });
+
+  await shoot(page, "08-konto.png", `${baseUrl}/anmelden`, async (p) => {
+    await p.getByRole("button", { name: "Als Kunde anmelden" }).click();
+    await p.waitForURL(/\/konto$/);
+    await p.getByRole("heading", { name: /Willkommen zurück/ }).waitFor();
+    await p.getByRole("heading", { name: "Ihr AUTOVIA-Konto" }).waitFor();
+  });
+
+  await shoot(page, "09-merkliste.png", `${baseUrl}/merkliste`, async (p) => {
+    await p.getByRole("heading", { name: "Ihre Favoriten." }).waitFor();
+    await p.locator(".private-vehicle-card").first().waitFor();
+  });
 } finally {
   await browser.close();
 }
