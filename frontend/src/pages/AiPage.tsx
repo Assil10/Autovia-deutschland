@@ -78,9 +78,9 @@ export function AiPage() {
   return (
     <>
       <PageHeader
-        eyebrow="AUTOVIA AI"
-        title="Fragen Sie einfach. Wir finden das passende Auto."
-        description="Unsere KI übersetzt Ihre Wünsche in echte Datenbankabfragen. Sie erhalten ausschließlich verfügbare Inserate – nie erfundene Fahrzeuge."
+        eyebrow="— AUTOVIA AI"
+        title="Ihr persönlicher Fahrzeugberater."
+        description="Beschreiben Sie Ihre Wünsche – ich durchsuche echte Inserate und empfehle passende Fahrzeuge."
       />
 
       <div className="container py-10">

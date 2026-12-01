@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import math
+import statistics
 import uuid
+from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date
 
@@ -131,9 +133,44 @@ def _apply_sort(stmt, sort: str):
         return stmt.order_by(Vehicle.price_cents.desc(), Vehicle.created_at.desc())
     if sort == "mileage_asc":
         return stmt.order_by(Vehicle.mileage_km.asc(), Vehicle.created_at.desc())
+    if sort == "year_desc":
+        return stmt.order_by(
+            Vehicle.first_registration.is_(None), Vehicle.first_registration.desc(),
+            Vehicle.created_at.desc(),
+        )
     if sort == "power_desc":
         return stmt.order_by(Vehicle.power_ps.desc(), Vehicle.created_at.desc())
     return stmt.order_by(Vehicle.is_featured.desc(), Vehicle.created_at.desc())
+
+
+def annotate_market_prices(db: Session, vehicles: list) -> None:
+    """Attach a comparable median price for used cars (same model).
+
+    The benchmark is derived from published used listings of the same model.
+    Models with fewer than five comparables are left without a benchmark.
+    """
+    model_ids = {v.model_id for v in vehicles if v.condition == "used"}
+    if not model_ids:
+        return
+
+    rows = db.execute(
+        select(Vehicle.model_id, Vehicle.price_cents).where(
+            Vehicle.model_id.in_(model_ids),
+            Vehicle.condition == "used",
+            Vehicle.status.in_(PUBLIC_STATUSES),
+            Vehicle.deleted_at.is_(None),
+        )
+    ).all()
+
+    buckets: dict[uuid.UUID, list[int]] = defaultdict(list)
+    for model_id, price_cents in rows:
+        buckets[model_id].append(price_cents)
+
+    for vehicle in vehicles:
+        prices = buckets.get(vehicle.model_id) or []
+        vehicle.market_price_cents = (
+            int(statistics.median(prices)) if len(prices) >= 5 else None
+        )
 
 
 def _load_options():
@@ -160,6 +197,7 @@ def query_vehicles(
     stmt = _apply_sort(base, filters.sort).offset((page - 1) * page_size).limit(page_size)
     stmt = stmt.options(*_load_options())
     vehicles = list(db.scalars(stmt).unique())
+    annotate_market_prices(db, vehicles)
     pages = math.ceil(total / page_size) if page_size else 0
     return [vehicle_card(v, favorite_ids) for v in vehicles], total, pages
 
@@ -188,7 +226,9 @@ def similar_vehicles(
         .limit(limit)
         .options(*_load_options())
     )
-    return [vehicle_card(v, favorite_ids) for v in db.scalars(stmt).unique()]
+    vehicles = list(db.scalars(stmt).unique())
+    annotate_market_prices(db, vehicles)
+    return [vehicle_card(v, favorite_ids) for v in vehicles]
 
 
 def get_filter_options(db: Session) -> FilterOptions:
@@ -234,6 +274,7 @@ def get_filter_options(db: Session) -> FilterOptions:
                 name=m.name,
                 slug=m.slug,
                 logo_url=m.logo_url,
+                vehicle_count=int(counts.get(m.id, 0)),
             )
             for m in manufacturers
         ],

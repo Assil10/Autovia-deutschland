@@ -435,6 +435,13 @@
 
 }
 
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.heart-pop { animation: heart-pop 0.4s ease; }
+
 @keyframes auth-ken-burns {
   from {
     transform: scale(1.04) translate3d(0, 0, 0);

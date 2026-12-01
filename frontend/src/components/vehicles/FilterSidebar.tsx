@@ -189,12 +189,31 @@ export function FilterSidebar({
           </div>
           <div className="max-h-56 space-y-0.5 overflow-y-auto pr-1">
             {manufacturers.map((brand) => (
-              <CheckRow
-                key={brand.id}
-                label={brand.name}
-                checked={selected("manufacturer").includes(brand.slug)}
-                onChange={() => toggle("manufacturer", brand.slug)}
-              />
+              <label key={brand.id} className="group flex cursor-pointer items-center gap-2.5 py-1.5 text-[13px] text-navy-800">
+                <span
+                  className={cn(
+                    "flex h-4 w-4 items-center justify-center rounded-[3px] border transition",
+                    selected("manufacturer").includes(brand.slug) ? "border-navy-900 bg-navy-900 text-white" : "border-silver-500 bg-white group-hover:border-steel",
+                  )}
+                >
+                  {selected("manufacturer").includes(brand.slug) && (
+                    <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="m2.5 6 2.3 2.3L9.5 3.5" />
+                    </svg>
+                  )}
+                </span>
+                <input
+                  type="checkbox"
+                  checked={selected("manufacturer").includes(brand.slug)}
+                  onChange={() => toggle("manufacturer", brand.slug)}
+                  className="sr-only"
+                />
+                {brand.logo_url && (
+                  <img src={brand.logo_url} alt="" className="h-4 w-4 object-contain" />
+                )}
+                <span className="flex-1">{brand.name}</span>
+                <span className="text-[11px] text-silver-600">{brand.vehicle_count}</span>
+              </label>
             ))}
             {manufacturers.length === 0 && <p className="py-2 text-xs text-silver-600">Keine Marke gefunden.</p>}
           </div>

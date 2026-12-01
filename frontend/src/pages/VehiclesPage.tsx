@@ -18,12 +18,11 @@ import type { FilterOptions, Page, SavedSearch, VehicleCard as VehicleCardType }
 import { cn, formatNumber } from "@/lib/utils";
 
 const SORT_OPTIONS = [
-  { value: "newest", label: "Neueste zuerst" },
+  { value: "relevance", label: "Empfohlen" },
   { value: "price_asc", label: "Preis aufsteigend" },
   { value: "price_desc", label: "Preis absteigend" },
-  { value: "mileage_asc", label: "Geringste Laufleistung" },
-  { value: "power_desc", label: "Höchste Leistung" },
-  { value: "relevance", label: "Relevanz" },
+  { value: "mileage_asc", label: "Kilometerstand" },
+  { value: "year_desc", label: "Baujahr" },
 ];
 
 const FILTER_KEYS = [
@@ -108,8 +107,8 @@ export function VehiclesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Fahrzeugkatalog"
-        title="Finden Sie Ihr nächstes Fahrzeug."
+        eyebrow="— FAHRZEUGE"
+        title="Alle Fahrzeuge entdecken."
         description="Durchsuchen Sie 500 geprüfte Neu- und Gebrauchtwagen. Alle Filter lassen sich direkt in der URL teilen."
       />
 
@@ -151,8 +150,8 @@ export function VehiclesPage() {
 
                 <div className="relative">
                   <select
-                    value={searchParams.get("sort") ?? "newest"}
-                    onChange={(event) => setParam("sort", event.target.value === "newest" ? null : event.target.value)}
+                    value={searchParams.get("sort") ?? "relevance"}
+                    onChange={(event) => setParam("sort", event.target.value === "relevance" ? null : event.target.value)}
                     className="h-10 appearance-none rounded-md border border-silver-500/60 bg-white pl-3 pr-9 text-sm text-navy-800 focus:border-steel focus:outline-none"
                     aria-label="Sortierung"
                   >
@@ -251,7 +250,7 @@ export function VehiclesPage() {
               </>
             ) : (
               <EmptyState
-                title="Keine Fahrzeuge gefunden"
+                title="Keine Treffer – Filter anpassen"
                 description="Passen Sie Ihre Filter an oder setzen Sie die Suche zurück, um mehr Ergebnisse zu sehen."
                 action={<Button onClick={reset}>Filter zurücksetzen</Button>}
               />

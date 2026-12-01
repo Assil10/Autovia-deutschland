@@ -36,12 +36,13 @@ DEALER_STATUSES = ["pending", "approved", "rejected"]
 ROLES = ["customer", "dealer", "admin"]
 
 SORT_OPTIONS = {
+    "relevance": "Empfohlen",
     "newest": "Neueste zuerst",
     "price_asc": "Preis aufsteigend",
     "price_desc": "Preis absteigend",
     "mileage_asc": "Kilometer aufsteigend",
+    "year_desc": "Baujahr absteigend",
     "power_desc": "Leistung absteigend",
-    "relevance": "Relevanz",
 }
 
 GERMAN_CITIES: list[tuple[str, str, float, float]] = [

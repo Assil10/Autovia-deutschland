@@ -45,7 +45,8 @@ export function CompareButton({
           : "border-silver-500/60 bg-white/90 text-navy-700 hover:border-steel hover:text-steel-700",
         className,
       )}
-      aria-label={active ? "Aus Vergleich entfernen" : "Zum Vergleich hinzufügen"}
+      aria-label={active ? "Aus Vergleich entfernen" : "Vergleichen"}
+      title={active ? "Aus Vergleich entfernen" : "Vergleichen"}
     >
       <GitCompareArrows className="h-3.5 w-3.5" />
       {label && (active ? "Im Vergleich" : "Vergleichen")}

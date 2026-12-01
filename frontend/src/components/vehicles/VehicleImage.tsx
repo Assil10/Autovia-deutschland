@@ -14,6 +14,7 @@ export function VehicleImage({
   imgClassName?: string;
 }) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   if (!src || failed) {
     return (
@@ -31,13 +32,24 @@ export function VehicleImage({
   }
 
   return (
-    <div className={cn("overflow-hidden bg-silver-200", className)}>
+    <div className={cn("relative overflow-hidden bg-silver-200", className)}>
+      {!loaded && (
+        <div
+          className="absolute inset-0 animate-pulse bg-gradient-to-r from-silver-200 via-silver-300 to-silver-200"
+          aria-hidden="true"
+        />
+      )}
       <img
         src={src}
         alt={alt}
         loading="lazy"
+        onLoad={() => setLoaded(true)}
         onError={() => setFailed(true)}
-        className={cn("h-full w-full object-cover", imgClassName)}
+        className={cn(
+          "h-full w-full object-cover transition-opacity duration-300",
+          loaded ? "opacity-100" : "opacity-0",
+          imgClassName,
+        )}
       />
     </div>
   );

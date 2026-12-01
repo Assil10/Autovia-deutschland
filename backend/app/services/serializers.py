@@ -93,6 +93,7 @@ def vehicle_card(
     favorites = set(favorite_ids or [])
     images = _images(vehicle)
     registration = vehicle.first_registration
+    market_price_cents = getattr(vehicle, "market_price_cents", None)
     return VehicleCard(
         id=vehicle.id,
         title=vehicle.title,
@@ -119,6 +120,10 @@ def vehicle_card(
         created_at=vehicle.created_at,
         is_favorite=vehicle.id in favorites,
         is_illustrative=all(i.is_illustrative for i in vehicle.images) if images else True,
+        market_price=market_price_cents // 100 if market_price_cents else None,
+        below_market=bool(
+            market_price_cents and vehicle.price_cents <= market_price_cents * 0.93
+        ),
     )
 
 

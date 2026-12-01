@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Heart } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/contexts/ToastContext";
@@ -24,6 +24,8 @@ export function FavoriteButton({
   const location = useLocation();
   const queryClient = useQueryClient();
   const [favorite, setFavorite] = useState(initialFavorite);
+  const [pop, setPop] = useState(false);
+  const timerRef = useRef<number | null>(null);
 
   const mutation = useMutation({
     mutationFn: async () => {
@@ -56,6 +58,9 @@ export function FavoriteButton({
       return;
     }
     setFavorite((value) => !value);
+    setPop(true);
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setPop(false), 420);
     mutation.mutate();
   };
 
@@ -75,7 +80,13 @@ export function FavoriteButton({
         className,
       )}
     >
-      <Heart className={cn(size === "md" ? "h-4 w-4" : "h-3.5 w-3.5", favorite && "fill-current")} />
+      <Heart
+        className={cn(
+          size === "md" ? "h-4 w-4" : "h-3.5 w-3.5",
+          favorite && "fill-current",
+          pop && "heart-pop",
+        )}
+      />
     </button>
   );
 }

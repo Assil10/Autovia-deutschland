@@ -75,7 +75,7 @@ def list_vehicles(
     radius_km: int | None = Query(default=None, ge=0, le=500),
     dealer: str | None = Query(default=None, max_length=180),
     featured: bool | None = Query(default=None),
-    sort: str = Query(default="newest", pattern="^(newest|price_asc|price_desc|mileage_asc|power_desc|relevance)$"),
+    sort: str = Query(default="relevance", pattern="^(newest|price_asc|price_desc|mileage_asc|year_desc|power_desc|relevance)$"),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=24, ge=1, le=60),
     db: Session = Depends(get_db),

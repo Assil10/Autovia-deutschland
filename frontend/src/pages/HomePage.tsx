@@ -48,14 +48,16 @@ export function HomePage() {
     <>
       <Hero manufacturers={manufacturers} />
 
-      <section className="section-soft border-b border-silver-500/30 py-16 sm:py-20">
-        <div className="container">
+      <section className="relative overflow-hidden border-b border-white/10 bg-navy-950 py-16 sm:py-20">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(102,133,171,0.22),transparent_70%)]" />
+        <div className="container relative">
           <SectionHeading
             eyebrow="Marken im Überblick"
             title="Finden Sie die Marke, die zu Ihnen passt."
             description="Von deutschen Klassikern bis zu elektrischen Innovationen – wähle aus 20 führenden Herstellern."
             link="/fahrzeuge"
             linkLabel="Alle Fahrzeuge"
+            light
             className="mb-8"
           />
           <BrandStrip manufacturers={manufacturers} />

@@ -1,4 +1,13 @@
-import { Calendar, Fuel, Gauge, MapPin, Settings2, Zap } from "lucide-react";
+import {
+  Calendar,
+  CarFront,
+  Fuel,
+  Gauge,
+  MapPin,
+  Settings2,
+  Star,
+  Zap,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/Badge";
 import { CompareButton } from "@/components/vehicles/CompareButton";
@@ -27,12 +36,13 @@ export function VehicleCard({
 }) {
   const href = `/fahrzeuge/${vehicle.id}`;
   const isNew = vehicle.condition === "new";
+  const dealerLabel = `${vehicle.location_postal_code} ${vehicle.location_city} · ${vehicle.dealer.name}`;
 
   if (layout === "list") {
     return (
       <article
         className={cn(
-          "group grid overflow-hidden rounded-lg border border-silver-500/35 bg-white transition duration-300 hover:border-steel/40 hover:shadow-card sm:grid-cols-[300px_1fr]",
+          "group grid overflow-hidden rounded-card border border-silver-500/35 bg-white transition duration-200 hover:-translate-y-0.5 hover:border-steel/50 hover:shadow-card sm:grid-cols-[300px_1fr]",
           className,
         )}
       >
@@ -43,11 +53,18 @@ export function VehicleCard({
             className="aspect-[16/10] h-full w-full sm:aspect-auto"
             imgClassName="transition duration-500 group-hover:scale-[1.03]"
           />
-          <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
-            <Badge tone={isNew ? "dark" : "neutral"}>{conditionLabel(vehicle.condition)}</Badge>
-            {vehicle.is_featured && <Badge tone="steel">Empfohlen</Badge>}
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-midnight/45 to-transparent" />
+          <div className="absolute left-3 top-3">
+            <Badge tone={isNew ? "dark" : "neutral"} className="bg-white/95 backdrop-blur">
+              {conditionLabel(vehicle.condition)}
+            </Badge>
           </div>
-          <div className="absolute right-3 top-3">
+          <div className="absolute right-3 top-3 flex items-center gap-2">
+            {vehicle.is_featured && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-steel-700 to-steel px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white shadow">
+                <Star className="h-3 w-3 fill-current" /> Empfohlen
+              </span>
+            )}
             <FavoriteButton vehicleId={vehicle.id} initialFavorite={vehicle.is_favorite} />
           </div>
         </Link>
@@ -65,8 +82,13 @@ export function VehicleCard({
                 <p className="mt-0.5 text-sm text-silver-600">{vehicle.variant}</p>
               </div>
               <div className="text-right">
-                <p className="font-display text-xl font-semibold text-navy-900">{formatPrice(vehicle.price)}</p>
+                <p className="font-display text-2xl font-semibold text-navy-900">{formatPrice(vehicle.price)}</p>
                 <p className="text-[11px] text-silver-600">inkl. MwSt.</p>
+                {vehicle.below_market && (
+                  <span className="mt-1 inline-block rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                    Preis unter Marktwert
+                  </span>
+                )}
               </div>
             </div>
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
@@ -75,12 +97,13 @@ export function VehicleCard({
               <Spec icon={Fuel}>{vehicle.fuel_type}</Spec>
               <Spec icon={Settings2}>{vehicle.transmission}</Spec>
               <Spec icon={Zap}>{vehicle.power_ps} PS</Spec>
+              <Spec icon={CarFront}>{vehicle.body_type}</Spec>
             </div>
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-silver-300 pt-3">
-            <p className="inline-flex items-center gap-1.5 text-xs text-silver-600">
+            <p className="inline-flex items-center gap-1.5 text-xs text-silver-600" title={dealerLabel}>
               <MapPin className="h-3.5 w-3.5 text-steel" />
-              {vehicle.location_postal_code} {vehicle.location_city} · {vehicle.dealer.name}
+              <span className="truncate">{dealerLabel}</span>
             </p>
             <CompareButton vehicleId={vehicle.id} label />
           </div>
@@ -92,7 +115,7 @@ export function VehicleCard({
   return (
     <article
       className={cn(
-        "group flex flex-col overflow-hidden rounded-lg border border-silver-500/35 bg-white transition duration-300 hover:-translate-y-0.5 hover:border-steel/40 hover:shadow-card",
+        "group flex flex-col overflow-hidden rounded-card border border-silver-500/35 bg-white transition duration-200 hover:-translate-y-1 hover:border-steel/60 hover:shadow-lift",
         className,
       )}
     >
@@ -101,19 +124,22 @@ export function VehicleCard({
           src={vehicle.primary_image}
           alt={`${vehicle.title} ${vehicle.variant ?? ""}`}
           className="aspect-[16/10] w-full"
-          imgClassName="transition duration-700 group-hover:scale-[1.04]"
+          imgClassName="transition duration-700 group-hover:scale-[1.05]"
         />
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-midnight/40 to-transparent" />
-        <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
-          <Badge tone={isNew ? "dark" : "neutral"}>{conditionLabel(vehicle.condition)}</Badge>
-          {vehicle.is_featured && <Badge tone="steel">Empfohlen</Badge>}
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-midnight/55 to-transparent" />
+        <div className="absolute left-3 top-3">
+          <Badge tone={isNew ? "dark" : "neutral"} className="bg-white/95 backdrop-blur">
+            {conditionLabel(vehicle.condition)}
+          </Badge>
         </div>
-        <div className="absolute right-3 top-3">
+        <div className="absolute right-3 top-3 flex items-center gap-2">
+          {vehicle.is_featured && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-steel-700 to-steel px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white shadow">
+              <Star className="h-3 w-3 fill-current" /> Empfohlen
+            </span>
+          )}
           <FavoriteButton vehicleId={vehicle.id} initialFavorite={vehicle.is_favorite} />
         </div>
-        <span className="absolute bottom-3 right-3 rounded-sm bg-midnight/70 px-2 py-1 text-[11px] font-medium text-white backdrop-blur">
-          {vehicle.body_type}
-        </span>
       </Link>
 
       <div className="flex flex-1 flex-col p-5">
@@ -131,19 +157,24 @@ export function VehicleCard({
           <Spec icon={Fuel}>{vehicle.fuel_type}</Spec>
           <Spec icon={Settings2}>{vehicle.transmission}</Spec>
           <Spec icon={Zap}>{formatNumber(vehicle.power_ps)} PS</Spec>
-          <span className="text-xs text-silver-600">{vehicle.body_type}</span>
+          <Spec icon={CarFront}>{vehicle.body_type}</Spec>
         </div>
 
         <div className="mt-auto flex items-end justify-between gap-3 pt-4">
           <div>
-            <p className="font-display text-xl font-semibold tracking-tight text-navy-900">{formatPrice(vehicle.price)}</p>
+            <p className="font-display text-2xl font-semibold tracking-tight text-navy-900">{formatPrice(vehicle.price)}</p>
             <p className="text-[11px] text-silver-600">inkl. MwSt.</p>
+            {vehicle.below_market && (
+              <span className="mt-1 inline-block rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                Preis unter Marktwert
+              </span>
+            )}
           </div>
           <CompareButton vehicleId={vehicle.id} />
         </div>
-        <p className="mt-3 inline-flex items-center gap-1.5 text-[11px] text-silver-600">
+        <p className="mt-3 inline-flex items-center gap-1.5 text-[11px] text-silver-600" title={dealerLabel}>
           <MapPin className="h-3 w-3 text-steel" />
-          <span className="truncate">{vehicle.location_postal_code} {vehicle.location_city} · {vehicle.dealer.name}</span>
+          <span className="truncate">{dealerLabel}</span>
         </p>
       </div>
     </article>

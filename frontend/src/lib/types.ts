@@ -3,6 +3,7 @@ export interface ManufacturerBrief {
   name: string;
   slug: string;
   logo_url: string | null;
+  vehicle_count: number;
 }
 
 export interface ModelBrief {
@@ -69,6 +70,8 @@ export interface VehicleCard {
   created_at: string;
   is_favorite: boolean;
   is_illustrative: boolean;
+  market_price: number | null;
+  below_market: boolean;
 }
 
 export interface VehicleDetail extends VehicleCard {

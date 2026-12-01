@@ -15,6 +15,7 @@ class ManufacturerBrief(BaseModel):
     name: str
     slug: str
     logo_url: str | None = None
+    vehicle_count: int = 0
 
 
 class ManufacturerOut(ManufacturerBrief):
@@ -102,6 +103,8 @@ class VehicleCard(BaseModel):
     created_at: datetime
     is_favorite: bool = False
     is_illustrative: bool = True
+    market_price: int | None = None
+    below_market: bool = False
 
 
 class VehicleDetail(VehicleCard):
